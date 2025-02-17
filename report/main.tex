@@ -1,7 +1,18 @@
 \documentclass{article}
 
+\usepackage[left=3cm,right=3cm,top=2cm,bottom=2cm]{geometry}
+
 \usepackage[french]{babel}
 \usepackage[utf8]{inputenc}
+
+\usepackage{graphicx}
+\graphicspath{{./img/}}
+
+\usepackage{amsmath, amssymb}
+\usepackage{float}
+
+\usepackage{hyperref}
+\bibliographystyle{plainurl}
 
 %%%%%%%%%%%%%%%% Lengths %%%%%%%%%%%%%%%%
 \setlength{\textwidth}{15.5cm}
@@ -9,14 +20,13 @@
 \setlength{\oddsidemargin}{0.5cm}
 
 %%%%%%%%%%%%%%%% Variables %%%%%%%%%%%%%%%%
-\def\projet{0}
-\def\titre{Optimisation thermo-nucléaire contrôlée de la cuisson de la
-soupe aux choux}
-\def\groupe{0}
-\def\equipe{0}
-\def\responsible{Prenom Nom}
-\def\secretary{Prenom Nom}
-\def\others{Prenom Nom, Prenom Nom, Prenom Nom}
+\def\projet{3}
+\def\titre{Compression d'image à travers la factorisation SVD}
+\def\groupe{1}
+\def\equipe{3}
+\def\responsible{Benjamin Danède}
+\def\secretary{Marie Rougier}
+\def\others{Salah-Eddine Mabkhout, Paul Skutecki}
 
 \begin{document}
 
@@ -50,6 +60,9 @@ soupe aux choux}
 \end{minipage}
 
 %%%%%%%%%%%%%%%% Main part %%%%%%%%%%%%%%%%
-\section*{Recette}
+\input{chapters/part1.tex}
+\input{chapters/part2.tex}
+\input{chapters/part3.tex}
+\input{chapters/part4.tex}
 
 \end{document}
