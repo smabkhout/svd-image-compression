@@ -2,6 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import os
 
+import qr
 
 def load_image(filename):
     """
@@ -64,7 +65,8 @@ def matrix_compression(A,k,svd_method="numpy"):
     if svd_method == "numpy":
         U,S,Vt = np.linalg.svd(A,full_matrices=False)
     elif svd_method == "custom":
-        pass
+        U,S,V = qr.svd_qr(A)
+        Vt = V.T
     elif svd_method == "custom_optimized":
         pass
 
