@@ -22,7 +22,6 @@ def svd_bidiag_qr(BD,Nmax):
 
     #on choisit comme critère d'arret un seuil sur la norme euclidienne de l'extra-diagonale de S
     while(i<Nmax and norme_extra_diag(S)>1e-11):
-        print(i)
         Q1, R1 = np.linalg.qr(S.T)
         Q2, R2 = np.linalg.qr(R1.T)
         S = R2
@@ -56,21 +55,23 @@ def print_conv_S(BD,Nmax):
     U = np.eye(m)
     V = np.eye(n)
     diffs_diags = []
-    for i in range(Nmax):
+    index = []
+    i=0
+    while(i<Nmax and norme_extra_diag(S)>1e-11):
         diffs_diags.append(calculate_diff(S))
+        index.append(i)
         Q1, R1 = np.linalg.qr(S.T)
         Q2, R2 = np.linalg.qr(R1.T)
         S = R2
         U = np.dot(U,Q2)
         V = np.dot(Q1.T,V)
-
+        i=i+1
         #vérification de l'invariant
         assert np.allclose(U @ S @ V, BD), "l'invariant UxSxV = BD n'est pas vérifié"
     
     #Affichage du graphe
-    i = list(range(Nmax))
     plt.figure(figsize=(8, 5))
-    plt.plot(i, diffs_diags, marker='o', linestyle='-', color='b', label='Diffs Diags')
+    plt.plot(index, diffs_diags, marker='o', linestyle='-', color='b', label='Diffs Diags')
 
     plt.xlabel('itération')
     plt.ylabel('termes extra-diagonaux nons nuls dans S')

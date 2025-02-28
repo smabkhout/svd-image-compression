@@ -2,8 +2,8 @@ import qr
 import numpy as np 
 
 def display_convergence():
-    m=10
-    n=15
+    m=15
+    n=16
     A = create_matrix(n,m)
     qr.print_conv_S(A,100)
 
