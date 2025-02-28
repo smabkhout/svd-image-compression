@@ -14,13 +14,6 @@ import householder
 # End for
 # Return (Qleft, BD, Qright)
 
-def extraireLigne(M, i) :
-    n, m = np.shape(M)
-    H = np.zeros((1, m))
-    for j in range(i+1, m) :
-        H[0, j] = M[i, j]
-    return H
-
 def extraireColonne(M, i) :
     n, m = np.shape(M)
     H = np.zeros((n, 1))
@@ -35,10 +28,20 @@ def genererVecteurColonne(M, i) :
     N[i, 0] = np.linalg.norm(H)
     return N
 
+def extraireLigne(M, i) :
+    n, m = np.shape(M)
+    H = np.zeros((1, m))
+    for j in range(i+1, m) :
+        H[0, j] = M[i, j]
+    return H
+
 def genererVecteurLigne(M, i) :
     n, m = np.shape(M)
     N = np.zeros((1, m))
+    if (i == m-1):
+        return N
     H = extraireLigne(M, i)
+    print(i, m)
     N[0, i+1] = np.linalg.norm(H)
     return N
 
@@ -50,13 +53,13 @@ def bidiagonale(A) :
     for i in range(n) :
         ColonneI = extraireColonne(M, i)
         VecColonne = genererVecteurColonne(BD, i)
-        Qleft = householder.multiply_H_matrice(ColonneI, VecColonne, Qleft) # Qleft * HH
-        BD = householder.multiply_H_matrice(ColonneI, VecColonne, ) # HH * BD
+        Qleft = householder.multiply_H_matrice_d(ColonneI, VecColonne, Qleft) # Qleft * HH
+        BD = householder.multiply_H_matrice_g(ColonneI, VecColonne, BD) # HH * BD
         if (i != m-2) :
             LigneI = extraireLigne(M, i)
             VecLigne = genererVecteurLigne(BD, i)
-            Qright = householder.multiply_H_matrice(LigneI, VecLigne, Qright) #  HH * Qright
-            BD = householder.multiply_H_matrice(LigneI, VecLigne, Qright) # BD * HH
+            Qright = householder.multiply_H_matrice_g(LigneI.T, VecLigne.T, Qright) #  HH * Qright
+            BD = householder.multiply_H_matrice_d(LigneI.T, VecLigne.T, BD) # BD * HH
     return (Qleft, BD, Qright)
 
 
@@ -69,3 +72,4 @@ M = np.array([[0,21,0,0],[48,548,16,887],[0,88,0,0],[0,32,0,0]])
 print(genererVecteurColonne(M, 1))
 print(genererVecteurLigne(M, 1))
 
+print(bidiagonale(M)[1])

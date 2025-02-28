@@ -20,9 +20,9 @@ def multiply_H(N, W) :
 # Calcul le produit matriciel de la matrice de Householder de Hu,v par M
 # U et V : Vecteurs
 # M : Matrice
-# Renvoie Hu,v * M
+# Renvoie Hu,v * M (H à gauche de M)
 # Complexité: O(n²)
-def  multiply_H_matrice_d(U, V, M) :
+def  multiply_H_matrice_g(U, V, M) :
     N = normal_vector(U,V)
     K = np.zeros((np.shape(M)))
     for i in range(np.shape(M)[1]) :
@@ -34,9 +34,9 @@ def  multiply_H_matrice_d(U, V, M) :
 # Calcul le produit matriciel de M par la matrice de Householder de Hu,v
 # U et V : Vecteurs
 # M : Matrice
-# Renvoie M * Hu,v
+# Renvoie M * Hu,v (H à droite de M)
 # Complexité: O(n²)
-def multiply_H_matrice_g(U, V, M):
+def multiply_H_matrice_d(U, V, M):
     N = normal_vector(U,V)
     K = np.zeros((np.shape(M)))
     for i in range(np.shape(M)[0]):
@@ -64,12 +64,12 @@ def test_multiply_H_matrice():
 
     M = np.array([[U[i][0] for j in range(Number)] for i in range(3)])
 
-    print("\nTest produit d'une matrice par H à droite")
-    print(multiply_H_matrice_d(U, V, M))
-
     print("\nTest produit d'une matrice par H à gauche")
-    M = np.array([[U[j][0] for j in range(3)] for i in range(Number)])
     print(multiply_H_matrice_g(U, V, M))
+
+    print("\nTest produit d'une matrice par H à droite")
+    M = np.array([[U[j][0] for j in range(3)] for i in range(Number)])
+    print(multiply_H_matrice_d(U, V, M))
 
 
 
