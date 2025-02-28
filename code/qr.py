@@ -71,7 +71,7 @@ def print_conv_S(BD,Nmax):
     
     #Affichage du graphe
     plt.figure(figsize=(8, 5))
-    plt.plot(index, diffs_diags, marker='o', linestyle='-', color='b', label='Diffs Diags')
+    plt.plot(index, diffs_diags, marker='o', linestyle='-', color='b')
 
     plt.xlabel('itération')
     plt.ylabel('termes extra-diagonaux nons nuls dans S')
