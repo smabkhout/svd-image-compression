@@ -1,0 +1,71 @@
+import numpy as np
+import householder
+
+# Qleft = Id; Qright = Id; BD = A;
+# For i from 0 to (n-1)
+#     # Let Q1 be a HH matrix mapping BD[i:n,i] on a vector with a single non-zero element
+#     Qleft = Qleft * Q1;
+#     BD    = Q1 * BD,
+#     If (not(i==(m-2)))
+#         # Let Q2 be a HH matrix mapping BD[i,(i+1):m] on a vector with a single non-zero element
+#         Qright = Q2 * Qright
+#         BD     = BD * Q2
+#     End if
+# End for
+# Return (Qleft, BD, Qright)
+
+def extraireLigne(M, i) :
+    n, m = np.shape(M)
+    H = np.zeros((1, m))
+    for j in range(i+1, m) :
+        H[0, j] = M[i, j]
+    return H
+
+def extraireColonne(M, i) :
+    n, m = np.shape(M)
+    H = np.zeros((n, 1))
+    for j in range(i, n) :
+        H[j, 0] = M[j, i]
+    return H
+
+def genererVecteurColonne(M, i) :
+    n, m = np.shape(M)
+    N = np.zeros((n, 1))
+    H = extraireColonne(M, i)
+    N[i, 0] = np.linalg.norm(H)
+    return N
+
+def genererVecteurLigne(M, i) :
+    n, m = np.shape(M)
+    N = np.zeros((1, m))
+    H = extraireLigne(M, i)
+    N[0, i+1] = np.linalg.norm(H)
+    return N
+
+def bidiagonale(A) :
+    n, m = np.shape(A)
+    Qleft = np.identity(n)
+    Qright = np.identity(m)
+    BD = A
+    for i in range(n) :
+        ColonneI = extraireColonne(M, i)
+        VecColonne = genererVecteurColonne(BD, i)
+        Qleft = householder.multiply_H_matrice(ColonneI, VecColonne, Qleft) # Qleft * HH
+        BD = householder.multiply_H_matrice(ColonneI, VecColonne, ) # HH * BD
+        if (i != m-2) :
+            LigneI = extraireLigne(M, i)
+            VecLigne = genererVecteurLigne(BD, i)
+            Qright = householder.multiply_H_matrice(LigneI, VecLigne, Qright) #  HH * Qright
+            BD = householder.multiply_H_matrice(LigneI, VecLigne, Qright) # BD * HH
+    return (Qleft, BD, Qright)
+
+
+
+
+
+N = [0,548,88,32]
+M = np.array([[0,21,0,0],[48,548,16,887],[0,88,0,0],[0,32,0,0]])
+
+print(genererVecteurColonne(M, 1))
+print(genererVecteurLigne(M, 1))
+
