@@ -53,11 +53,14 @@ def bidiagonale(A) :
     for i in range(n) :
         ColonneI = extraireColonne(M, i)
         VecColonne = genererVecteurColonne(BD, i)
+        print("colonne et veccolonne", i,":",ColonneI, VecColonne)
         Qleft = householder.multiply_H_matrice_d(ColonneI, VecColonne, Qleft) # Qleft * HH
         BD = householder.multiply_H_matrice_g(ColonneI, VecColonne, BD) # HH * BD
+        print("La bidiag est :", BD)
         if (i != m-2) :
             LigneI = extraireLigne(M, i)
             VecLigne = genererVecteurLigne(BD, i)
+            print("ligne et vecligne", i,":",LigneI, VecLigne)
             Qright = householder.multiply_H_matrice_g(LigneI.T, VecLigne.T, Qright) #  HH * Qright
             BD = householder.multiply_H_matrice_d(LigneI.T, VecLigne.T, BD) # BD * HH
     return (Qleft, BD, Qright)
@@ -67,9 +70,9 @@ def bidiagonale(A) :
 
 
 N = [0,548,88,32]
-M = np.array([[0,21,0,0],[48,548,16,887],[0,88,0,0],[0,32,0,0]])
+M = np.array([[11,21,5,12],[48,548,16,887],[47,88,91,45],[17,32,68,17]])
 
 print(genererVecteurColonne(M, 1))
 print(genererVecteurLigne(M, 1))
 
-print(bidiagonale(M)[1])
+print("La matrice bidiag est ",bidiagonale(M)[1])

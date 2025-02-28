@@ -28,7 +28,8 @@ def  multiply_H_matrice_g(U, V, M) :
     for i in range(np.shape(M)[1]) :
         v = multiply_H(N, M[:, i].reshape(np.shape(M)[0], 1))
         for j in range(np.shape(v)[0]):
-            K[j, i] = v[j, 0]
+            if (v[j,0] > 10**(-10)) :
+                K[j, i] = v[j, 0]
     return K
 
 # Calcul le produit matriciel de M par la matrice de Householder de Hu,v
@@ -42,7 +43,8 @@ def multiply_H_matrice_d(U, V, M):
     for i in range(np.shape(M)[0]):
         v = multiply_H(N, M[i, :].reshape(1, np.shape(M)[1]).T)
         for j in range(np.shape(v)[0]):
-            K[i, j] = v[j, 0]
+            if (v[j,0] > 10**(-10)) :
+                K[i, j] = v[j, 0]
     return K
 
 U=np.array([[3],[4],[0]])
