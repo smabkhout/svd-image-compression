@@ -50,12 +50,13 @@ def bidiagonale(A) :
     for i in range(n) :
         ColonneI = extraireColonne(M, i)
         VecColonne = genererVecteurColonne(BD, i)
-        Qleft = householder.multiply_H_matrice(ColonneI, VecColonne, Qleft)
-        BD = np.dot(Q1, BD)
+        Qleft = householder.multiply_H_matrice(ColonneI, VecColonne, Qleft) # Qleft * HH
+        BD = householder.multiply_H_matrice(ColonneI, VecColonne, ) # HH * BD
         if (i != m-2) :
-            #Q2 = BD[i, (i+1):m] ...
-            Qright = np.dot(Q2, Qright)
-            BD = np.dot(BD, Q2)
+            LigneI = extraireLigne(M, i)
+            VecLigne = genererVecteurLigne(BD, i)
+            Qright = householder.multiply_H_matrice(LigneI, VecLigne, Qright) #  HH * Qright
+            BD = householder.multiply_H_matrice(LigneI, VecLigne, Qright) # BD * HH
     return (Qleft, BD, Qright)
 
 
