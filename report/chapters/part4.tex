@@ -1,2 +1,17 @@
 \section{Application à la compression d'images}
 \label{sec:compression_images}
+
+Le principe de la décomposition en valeurs singulières peut être utilisé pour la réalisation de compression
+d'images matricielles.
+
+\begin{figure}[ht] 
+    \centering
+    \includegraphics[width=0.7\textwidth]{compression_convergence}
+    \caption{\'Evaluation de l'efficacité de la compression d'image selon le rang de 
+    compression pour trois méthodes de décomposition en valeurs singulières.
+    \textit{NumPy correspond à \texttt{np.linalg.svd},
+    Custom à l'implémentation de SVD interne utilisant une factorisation QR complète, 
+    et Custom Optimized à l'implémentation de SVD interne utilisant une factorisation QR 
+    optimisée pour les matrices bidiagonales.}} 
+    \label{fig:gradient_cpx}
+\end{figure}

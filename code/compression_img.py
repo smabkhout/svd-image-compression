@@ -54,7 +54,7 @@ def matrix_compression(A,k,svd_method="numpy"):
     - A : Matrice à compresser.
     - k : Rang souhaité pour la compression.
     - svd_method (optionnel) : Méthode de SVD à utiliser (par défaut "numpy"). Les options disponibles sont :
-        - "numpy" : Utilise `numpy.linalg.qr` (par défaut).
+        - "numpy" : Utilise `numpy.linalg.svd` (par défaut).
         - "custom" : Utilise une factorisation QR complète personnalisée.
         - "custom_optimized" : Utilise une factorisation QR optimisée pour les matrices bidiagonales supérieures.
     
@@ -91,7 +91,7 @@ def image_compression(k,filename,svd_method="numpy"):
     - k : Rang souhaité pour la compression.
     - filename : Nom du fichier image à compresser.
     - svd_method (optionnel) : Méthode de SVD à utiliser (par défaut "numpy"). Les options disponibles sont :
-        - "numpy" : Utilise `numpy.linalg.qr` (par défaut).
+        - "numpy" : Utilise `numpy.linalg.svd` (par défaut).
         - "custom" : Utilise une factorisation QR complète personnalisée.
         - "custom_optimized" : Utilise une factorisation QR optimisée pour les matrices bidiagonales supérieures.
     
@@ -124,12 +124,12 @@ def display_compressed_images(save=False, svd_method="numpy"):
     Paramètres :
     - save (optionnel) : Si True, le visuel global sera sauvegardé dans un fichier.
     - svd_method (optionnel) : Méthode de SVD à utiliser (par défaut "numpy"). Les options disponibles sont :
-        - "numpy" : Utilise `numpy.linalg.qr` (par défaut).
+        - "numpy" : Utilise `numpy.linalg.svd` (par défaut).
         - "custom" : Utilise une factorisation QR complète personnalisée.
         - "custom_optimized" : Utilise une factorisation QR optimisée pour les matrices bidiagonales supérieures.
     """
     # Valeurs de rang souhaitées
-    k_values = [1,5,10,15,50,100,300]
+    k_values = [5,50,130]
 
     # Chargement de l'image de base
     filename="p3_takeoff_base.png"
@@ -156,6 +156,7 @@ def display_compressed_images(save=False, svd_method="numpy"):
         plt.savefig('report/img/image_compression.png', format='png')
 
     plt.tight_layout()
+    plt.suptitle(f"Compression d'image avec SVD - Méthode = {svd_method}", fontsize=16)
     plt.show()
 
 
@@ -228,6 +229,7 @@ def display_compression_comparison(k):
     plt.title("Custom optimisée")
 
     plt.tight_layout()
+    plt.suptitle(f"Comparaison de compression d'image avec SVD - Rang k = {k}", fontsize=16)
     plt.show()
 
 
