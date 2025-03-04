@@ -2,9 +2,26 @@
 \label{sec:compression_images}
 
 Le principe de la décomposition en valeurs singulières peut être utilisé pour la réalisation de compression
-d'images matricielles.
+d'images matricielles.\\
 
-\begin{figure}[ht] 
+Une image matricielle de dimension $m \times n$ correspond à une matrice de pixels $A$, de dimension
+$m \times n$, dont chacun des pixels est associée à une couleur, encodée sous la forme d'un
+triplet de valeurs représentant les intensités des couleurs primaires \textit{(rouge, vert et bleu)} 
+qui lui sont associées, selon le système RVB.
+
+Cette architecture se traduit sous la forme de l'égalité suivante :
+\begin{equation}
+    A = (A_{R},A_{V},A_{B})\text{,}
+\end{equation}
+où $A$ correspond à l'image considérée, $A_{R}$ à sa composante rouge, $A_{V}$ à sa composante
+verte, et $A_{B}$ à sa composante bleue.
+
+Il est ainsi possible, à partir d'une image donnée, d'extraire ses composantes de couleur 
+individuelles, et de reconstituer l'image en recombinant ces composantes.\\
+
+
+
+\begin{figure}[H] 
     \centering
     \includegraphics[width=0.7\textwidth]{compression_convergence}
     \caption{\'Evaluation de l'efficacité de la compression d'image selon le rang de 
