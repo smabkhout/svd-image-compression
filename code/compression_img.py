@@ -56,7 +56,7 @@ def matrix_compression(A,k,svd_method="numpy"):
     - svd_method (optionnel) : Méthode de SVD à utiliser (par défaut "numpy"). Les options disponibles sont :
         - "numpy" : Utilise `numpy.linalg.svd` (par défaut).
         - "custom" : Utilise une factorisation QR complète personnalisée.
-        - "custom_optimized" : Utilise une factorisation QR optimisée pour les matrices bidiagonales supérieures.
+        - "custom_optimized" : Utilise une factorisation QR optimisée pour les matrices bidiagonales.
     
     Retourne :
     - A_comp : Matrice compressée approximant A.
@@ -93,7 +93,7 @@ def image_compression(k,filename,svd_method="numpy"):
     - svd_method (optionnel) : Méthode de SVD à utiliser (par défaut "numpy"). Les options disponibles sont :
         - "numpy" : Utilise `numpy.linalg.svd` (par défaut).
         - "custom" : Utilise une factorisation QR complète personnalisée.
-        - "custom_optimized" : Utilise une factorisation QR optimisée pour les matrices bidiagonales supérieures.
+        - "custom_optimized" : Utilise une factorisation QR optimisée pour les matrices bidiagonales.
     
     Retourne :
     - A_comp : Image compressée sous forme de matrice numpy.
@@ -126,7 +126,7 @@ def display_compressed_images(save=False, svd_method="numpy"):
     - svd_method (optionnel) : Méthode de SVD à utiliser (par défaut "numpy"). Les options disponibles sont :
         - "numpy" : Utilise `numpy.linalg.svd` (par défaut).
         - "custom" : Utilise une factorisation QR complète personnalisée.
-        - "custom_optimized" : Utilise une factorisation QR optimisée pour les matrices bidiagonales supérieures.
+        - "custom_optimized" : Utilise une factorisation QR optimisée pour les matrices bidiagonales.
     """
     # Valeurs de rang souhaitées
     k_values = [5,50,130]

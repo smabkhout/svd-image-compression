@@ -21,15 +21,15 @@ def norme_extra_diag(M):
 
 def diagonalization(BD,Nmax=20,qr_method="numpy",tol=1e-10):
     """
-    Effectue la diagonalisation d'une matrice bidiagonale supérieure en utilisant la décomposition QR.
+    Effectue la diagonalisation d'une matrice bidiagonale en utilisant la décomposition QR.
 
     Paramètres :
-    - BD : Matrice bidiagonale supérieure de taille (m, n).
+    - BD : Matrice bidiagonale de taille (m, n).
     - Nmax (optionnel) : Nombre maximal d'itérations de l'algorithme QR (par défaut 20).
     - qr_method (optionnel) : Méthode de décomposition QR à utiliser :
         - "numpy" : Utilise `numpy.linalg.qr` (par défaut).
         - "custom" : Utilise une factorisation QR complète personnalisée.
-        - "custom_optimized" : Utilise une factorisation QR optimisée pour les matrices bidiagonales supérieures.
+        - "custom_optimized" : Utilise une factorisation QR optimisée pour les matrices bidiagonales.
     - tol (optionnel) : Seuil de convergence basé sur la norme euclidienne des éléments extra-diagonaux de S (par défaut 1e-10).
 
     Retourne :
@@ -100,12 +100,12 @@ def complete_qr(M):
 
 def optimized_qr(BD):
     """
-    Effectue une factorisation QR optimisée d'une matrice bidiagonale supérieure en utilisant les transformations de Householder.
-    Cette version de la factorisation QR est optimisée pour les matrices bidiagonales supérieures en limitant les calculs
+    Effectue une factorisation QR optimisée d'une matrice bidiagonale en utilisant les transformations de Householder.
+    Cette version de la factorisation QR est optimisée pour les matrices bidiagonales en limitant les calculs
     aux sous-matrices pertinentes de taille 2x2.
 
     Paramètres :
-    - BD : Matrice bidiagonale supérieure de taille (m, n).
+    - BD : Matrice bidiagonale de taille (m, n).
 
     Retourne :
     - Q : Matrice orthogonale de taille (m, m).
@@ -141,14 +141,14 @@ def svd(M,Nmax=20,qr_method="custom_optimized"):
     - qr_method (optionnel) : Méthode de décomposition QR à utiliser :
         - "numpy" : Utilise `numpy.linalg.qr` (par défaut).
         - "custom" : Utilise une factorisation QR complète personnalisée.
-        - "custom_optimized" : Utilise une factorisation QR optimisée pour les matrices bidiagonales supérieures.
+        - "custom_optimized" : Utilise une factorisation QR optimisée pour les matrices bidiagonales.
 
     Retourne :
     - U : Matrice orthogonale de taille (m, m) contenant les vecteurs singuliers gauches.
     - S : Matrice diagonale contenant les valeurs singulières triées en ordre décroissant.
     - V : Matrice orthogonale de taille (n, n) contenant les vecteurs singuliers droits.
     """
-    # Passage de M sous forme bidiagonale supérieure
+    # Passage de M sous forme bidiagonale
     Qleft, BD, Qright = bidiagonale.bidiagonale(M)
 
     # Diagonalisation de BD selon la méthode QR choisie
@@ -218,16 +218,15 @@ def print_conv_S(BD,Nmax):
 
 def calculate_diff(S):
     """
-    Calcule le nombre de termes non nuls dans la sur-diagonale d'une matrice bidiagonale supérieure.
+    Calcule le nombre de termes non nuls dans la sur-diagonale et la sous-diagonale d'une matrice.
 
     Paramètres :
-    - S : Matrice bidiagonale supérieure de taille (m, n).
+    - S : Matrice de taille (m, n).
 
     Retourne :
-    - error : Nombre de termes non nuls dans la sur-diagonale.
+    - error : Nombre total de termes non nuls en dehors de la diagonale principale.
 
     Remarque :
-    - Seuls les éléments de la sur-diagonale sont testés car la matrice est supposée bidiagonale supérieure.
     - Un seuil de 1e-10 est utilisé pour considérer un terme comme "pratiquement nul".
     """
     # m,n = np.shape(S)
@@ -240,7 +239,14 @@ def calculate_diff(S):
     # return error
     m, n = S.shape
     error = 0
-    for i in range(min(m, n - 1)):
-        if abs(S[i, i+1]) > 1e-10:  # Vérifie uniquement la surdiagonale, car la matrice d'entrée est bidiagonale.
+
+    for i in range(m):
+        # Vérifie la sur-diagonale (i, i+1) si elle existe
+        if i < n - 1 and abs(S[i, i+1]) > 1e-10:
             error += 1
+        
+        # Vérifie la sous-diagonale (i, i-1) si elle existe
+        if i > 0 and abs(S[i, i-1]) > 1e-10:
+            error += 1
+
     return error
