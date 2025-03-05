@@ -1,17 +1,73 @@
 \section{Transformations QR}
 \label{sec:transformations_qr}
 
+\subsection{Diagonalisation d'une matrice bidiagonale}
+\label{subsec:diagonalization}
+La diagonalisation d'une matrice bidiagonale pour l'obtention de sa 
+décomposition en valeurs singulières repose sur l'exécution d'un algorithmes
+itératif consistant à appliquer un certain nombre de fois la décomposition QR
+sur celle-ci.
+
+L'algorithme permettant décomposition QR classique est conçu pour être 
+applique à des matrices pleines, et associé à une complexité temporelle en 
+$O(\frac{4}{3}(n \times m \times min(n,m)))$, ce qui n'est pas optimisé pour
+la factorisation de matrices bidiagonales.\\
+
+Pour s'assurer de la convergence de la matrice d'entrée en une matrice diagonale,
+nous avons choisi d'implémenter un critère d'arrêt un critère d'arrêt basé sur la 
+norme euclidienne des éléments extra-diagonaux de la matrice d'entrée. 
+L'algorithme s'arrête dès que cette norme devient inférieure à un seuil de tolérance 
+fixé à $10^{-10}$, garantissant ainsi que la matrice obtenue est suffisamment proche 
+d'une matrice diagonale. Ce critère permet d'éviter un nombre excessif d'itérations 
+et d'arrêter l'algorithme plus tôt que $Nmax$ si la convergence est atteinte.
+
+En utilisant l'algorithme de décomposition QR classique, la diagonalisation d'une
+matrice bidiagonale s'effectue donc en $O(Nmax \times \frac{4}{3}(n \times m \times min(n,m)))$.
+
+\subsection{Décomposition QR optimisée}
+
+L'implémentation d'un algorithme de décomposition QR optimisé pour les matrices
+bidiagonales n'est utile que si les matrices $S$, $R1$ et $R2$ sur lesquelles
+il est appelé au cours de l'exécution de l'algorithme décrit dans la section
+\ref{subsec:diagonalization}  sont
+toujours bidiagonales. On peut alors démontrer cet invariant.\\
+
+Avant toute itération de boucle, la matrice $S$ est une copie de la matrice $BD$ d'entrée.
+Elle est donc bidiagonale. Les matrices $R1$ et $R2$ ne sont pas encore initialisées.
+L'invariant est donc vérifié.\\
+Lors de chaque tour de boucle, $R1$ est la matrice $R$ obtenue par la factorisation 
+QR de $S^{t}$. 
+Donc, comme $S$ est bidiagonale, alors $S^{t}$ est bidiagonale. Lors
+de la décomposition QR, la matrice $R$ est obtenue par la réalisation d'un succession
+de multiplications à gauche de la matrice $S^{t}$ par une matrice de Householder.
+Or, $H \times S^{t} = (Id - 2N \times N^{t}) \times S^{t} = S^{t} - 2N \times N^{t} \times S^{t}$,
+donc cette transformation permet la conservation de la forme bidiagonale de la matrice sur
+laquelle elle est appliquée. $R1$ est donc bidiagonale.
+De manière analogue, $R2$ correpond à la matrice $R$ obtenue par la factorisation
+QR de $R1^{t}$ et est donc bidiagonale. Enfin, $S$ est mise à jour et prend les valeurs
+contenues dans $R2$. Elle reste ainsi toujours bidiagonale.
+L'invariant est ainsi toujours vérifié.\\
+
+L'algorithme permettant la réalisation d'une décomposition QR optimisée repose sur
+l'application des rotations de Householder sur les $min(m-1,n)$ sous-matrices de dimension
+$2 \times 2$ correspondant aux éléments non nuls de la matrice bidiagonale. La complexité
+temporelle de cette méthode est ainsi en $O(min(m-1,n))$ puisque l'on n'effectue uniquement 
+des produits vectoriels entre des vecteurs de dimension 2.
+La complexité temporelle de l'algorithme de diagonalisation d'une matrice bidiagonale
+est alors réduite en $O(Nmax \times min(m-1,n))$.
+
+
 \subsection{Algorithme de décomposition en valeurs singulières}
 \label{subsec:svd_algo}
 L'algorithme permettant la décomposition en valeurs singulières d'une matrice $M$ quelconque
 a été réalisé par l'assemblage des différents sous-algorithmes décrits dans les 
 sections \ref{sec:householder}, \ref{sec:bidiagonale}
-et \ref{sec:transformations_qr}, et s'effectue en trois étapes :\\
+et \ref{sec:transformations_qr}, et s'effectue en trois étapes :
 \begin{itemize}
     \item Transformation de la matrice $M$ sous forme bidiagonale
-    \item[] $M = Q_{left} \times BD \times Q_{right}$\\
+    \item[] $M = Q_{left} \times BD \times Q_{right}$
     \item Diagonalisation de la matrice $BD$ \textit{(décomposition en valeurs singulières de la matrice $BD$)}
-    \item[] $BD = U_{BD} \times \Sigma_{BD} \times V^{t}_{BD}$\\
+    \item[] $BD = U_{BD} \times \Sigma_{BD} \times V^{t}_{BD}$
     \item Combinaison des résultats précédents
     \item[] $M = Q_{left} \times U_{BD} \times \Sigma_{BD} \times V^{t}_{BD} \times Q_{right} = U \times \Sigma \times V^{t}$
 \end{itemize}
