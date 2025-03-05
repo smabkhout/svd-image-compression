@@ -17,6 +17,7 @@ La décomposition en valeurs singulières d'une matrice $A$  de dimension
 $m \times n$ correspond à l'égalité suivante :
 \begin{equation}
     A = U \times \Sigma \times V^{t}\text{,}
+    \label{eq:svd_eq}
 \end{equation}
 avec $U$ une matrice orthogonale d'ordre $m$, $\Sigma$ une matrice diagonale de dimension $m \times n$
 contenant les valeurs singulières de $A$, positives et ordonnées par ordre décroissant, et $V$ une matrice orthogonale d'ordre $n$.\\
@@ -25,23 +26,39 @@ Une approximation de rang $k$ de la matrice $A$ consiste en la conservation des
 $k$ premières valeurs singulières contenues dans $\Sigma$, selon l'égalité suivante : 
 \begin{equation}
     A_{k} = U_{k} \times {\Sigma}_{k} \times V^{t}_{k}\text{, avec } k \in [0,min(m,n)]\text{,}
+    \label{eq:matrix_compression}
 \end{equation}
 avec $U_{k}$ une matrice orthogonale de dimension $m \times k$, $\Sigma_{k}$ une matrice diagonale
 de rang $k$ contenant les $k$ premières valeurs singulières de $A$, et $V_{k}$ une matrice orthogonale
-de dimension $n \times k$. 
+de dimension $n \times k$.\\
+
+La réalisation d'une compression de rang $k$ sur une matrice de dimension $m \times n$
+nécessite ainsi le stockage de $m \times k + k + n \times k$, soit $k \times (m + n + 1)$ valeurs.\\
+
+Le taux de réduction du nombre de valeurs stockées est donc de
+$\frac{(m \times n) - k \times (m + n + 1)}{m \times n} \times 100$ \%.\\
+
+Ainsi, la réalisation d'une compression d'image dans l'optique de réduire la quantité 
+de nécessaire à son stockage est uniquement pertinente pour des valeurs de $k$
+selon lesquelles l'inégalité suivante est vérifiée :
+\begin{equation}
+    k \times (m + n + 1) < m \times n \text{, soit }k < \frac{m \times n}{m + n + 1}\text{.}
+\end{equation}
+Par conséquent, puisque $k \in \mathbb{N}$, $k_{max} = \lfloor \frac{m \times n}{m + n + 1} \rfloor$.
 
 \subsection{Algorithme de décomposition en valeurs singulières}
-L'algorithme permettant la décomposition en valeurs singulières d'une matrice $A$ quelconque
+\label{subsec:svd_algo}
+L'algorithme permettant la décomposition en valeurs singulières d'une matrice $M$ quelconque
 a été réalisé par l'assemblage des différents sous-algorithmes décrits dans les 
 sections \ref{sec:householder}, \ref{sec:bidiagonale}
 et \ref{sec:transformations_qr}, et s'effectue en trois étapes :\\
 \begin{itemize}
-    \item Transformation de la matrice $A$ sous forme bidiagonale
-    \item[] $A = Q_{left} \times BD \times Q_{right}$\\
+    \item Transformation de la matrice $M$ sous forme bidiagonale
+    \item[] $M = Q_{left} \times BD \times Q_{right}$\\
     \item Diagonalisation de la matrice $BD$ \textit{(décomposition en valeurs singulières de la matrice $BD$)}
     \item[] $BD = U_{BD} \times \Sigma_{BD} \times V^{t}_{BD}$\\
     \item Combinaison des résultats précédents
-    \item[] $A = Q_{left} \times U_{BD} \times \Sigma_{BD} \times V^{t}_{BD} \times Q_{right} = U \times \Sigma \times V^{t}$
+    \item[] $M = Q_{left} \times U_{BD} \times \Sigma_{BD} \times V^{t}_{BD} \times Q_{right} = U \times \Sigma \times V^{t}$
 \end{itemize}
 
 \subsection{Algorithme de compression d'images}
@@ -51,7 +68,31 @@ souhaité correspond à l'extraction de ses composantes de couleur, selon l'éga
     A = (A_{R},A_{V},A_{B})\text{,}
 \end{equation}
 où $A$ correspond à l'image considérée, $A_{R}$ à sa composante rouge, $A_{V}$ à sa composante
-verte, et $A_{B}$ à sa composante bleue.
+verte, et $A_{B}$ à sa composante bleue.\\
+
+On procède ensuite à la décomposition en valeurs singulières de chacune des composantes de couleurs
+de la matrice $A$, grâce à l'algorithme décrit dans la section \ref{subsec:svd_algo}.
+Chaque composante est ainsi transformée conformément à l'équation \ref{eq:svd_eq}.
+
+Une approximation de rang $k$ est ensuite appliquée aux décompositions en valeurs singulières des
+trois composantes de couleurs, selon l'équation \ref{eq:matrix_compression}.\\
+
+Les trois composantes ainsi compressées selon le rang $k$ souhaité peuvent ainsi être recombinées
+pour l'obtention de l'image compressée, correspondant à l'égalité suivante :
+\begin{equation}
+    (A_{Rk},A_{Vk},A_{Bk}) = A_{k}
+\end{equation}
+
+On peut ensuite visualiser les images compressées obtenues, dont quelques exemples sont représentés
+sur la figure \ref{fig:k_rank} ci-dessous.
+\begin{figure}[H] 
+    \centering
+    \includegraphics[width=1\textwidth]{k_rank}
+    \caption{Compression d'une image de $300 \times 400$ pixels pour différentes valeurs de rang
+    $k$} 
+    \label{fig:k_rank}
+\end{figure}
+
 
 \begin{figure}[H] 
     \centering
