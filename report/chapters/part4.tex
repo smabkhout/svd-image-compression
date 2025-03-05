@@ -46,21 +46,6 @@ selon lesquelles l'inégalité suivante est vérifiée :
 \end{equation}
 Par conséquent, puisque $k \in \mathbb{N}$, $k_{max} = \lfloor \frac{m \times n}{m + n + 1} \rfloor$.
 
-\subsection{Algorithme de décomposition en valeurs singulières}
-\label{subsec:svd_algo}
-L'algorithme permettant la décomposition en valeurs singulières d'une matrice $M$ quelconque
-a été réalisé par l'assemblage des différents sous-algorithmes décrits dans les 
-sections \ref{sec:householder}, \ref{sec:bidiagonale}
-et \ref{sec:transformations_qr}, et s'effectue en trois étapes :\\
-\begin{itemize}
-    \item Transformation de la matrice $M$ sous forme bidiagonale
-    \item[] $M = Q_{left} \times BD \times Q_{right}$\\
-    \item Diagonalisation de la matrice $BD$ \textit{(décomposition en valeurs singulières de la matrice $BD$)}
-    \item[] $BD = U_{BD} \times \Sigma_{BD} \times V^{t}_{BD}$\\
-    \item Combinaison des résultats précédents
-    \item[] $M = Q_{left} \times U_{BD} \times \Sigma_{BD} \times V^{t}_{BD} \times Q_{right} = U \times \Sigma \times V^{t}$
-\end{itemize}
-
 \subsection{Algorithme de compression d'images}
 La première étape de la compression d'une image matricielle $A$ de $m \times n$ pixels pour un rang $k$
 souhaité correspond à l'extraction de ses composantes de couleur, selon l'égalité suivante :
@@ -87,21 +72,47 @@ On peut ensuite visualiser les images compressées obtenues, dont quelques exemp
 sur la figure \ref{fig:k_rank} ci-dessous.
 \begin{figure}[H] 
     \centering
+    \vspace{-5mm}
     \includegraphics[width=1\textwidth]{k_rank}
+    \vspace{-7mm}
     \caption{Compression d'une image de $300 \times 400$ pixels pour différentes valeurs de rang
-    $k$} 
+    $k$}
     \label{fig:k_rank}
 \end{figure}
 
+On peut observer que l'image obtenue pour un rang de compression $k = 130$ élevé est
+extrêmement bruitée. 
+Cette dégradation est due au fait que l'algorithme de décomposition en valeurs singulières
+décrit dans la section \ref{subsec:svd_algo} 
+ne permet que l'obtention d'une approximation des matrices $U$, $\Sigma$ et $V^{t}$. 
+Une part de l'information contenue dans l'image initiale est ainsi définitivement perdue
+et n'est pas liée au rang de compression.\\ 
+
+L'efficacité de la compression a pu être mesurée par le calcul de l'erreur relative
+entre l'image de base et l'image compressée, correspondant à : 
+\begin{equation}
+    \text{Erreur relative } = \frac{\|A - A_{k}\|_F}{\|A\|_F}\text{,}
+\end{equation}
+représenté par la figure \ref{fig:gradient_cpx}
+ci-dessous.
 
 \begin{figure}[H] 
     \centering
+    \vspace{-5mm}
     \includegraphics[width=0.7\textwidth]{compression_convergence}
     \caption{\'Evaluation de l'efficacité de la compression d'image selon le rang de 
     compression pour trois méthodes de décomposition en valeurs singulières.
     \textit{NumPy correspond à \texttt{np.linalg.svd},
     Custom à l'implémentation de SVD interne utilisant une factorisation QR complète, 
     et Custom Optimized à l'implémentation de SVD interne utilisant une factorisation QR 
-    optimisée pour les matrices bidiagonales.}} 
+    optimisée pour les matrices bidiagonales.}}
+    \vspace{-5mm}
     \label{fig:gradient_cpx}
 \end{figure}
+
+On constate qu'environ 6\% de l'information contenue dans l'image initiale est perdue
+au cours de l'exécution de l'algorithme de décomposition en valeurs singulières
+implémenté, comparativement à l'exécution de \texttt{np.linalg.svd} permettant l'obtention
+de la décomposition exacte. 
+De plus, la méthode de factorisation QR utilisée n'a pas d'influence sur la 
+quantité d'information perdue.

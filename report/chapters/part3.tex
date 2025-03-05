@@ -1,2 +1,17 @@
 \section{Transformations QR}
 \label{sec:transformations_qr}
+
+\subsection{Algorithme de décomposition en valeurs singulières}
+\label{subsec:svd_algo}
+L'algorithme permettant la décomposition en valeurs singulières d'une matrice $M$ quelconque
+a été réalisé par l'assemblage des différents sous-algorithmes décrits dans les 
+sections \ref{sec:householder}, \ref{sec:bidiagonale}
+et \ref{sec:transformations_qr}, et s'effectue en trois étapes :\\
+\begin{itemize}
+    \item Transformation de la matrice $M$ sous forme bidiagonale
+    \item[] $M = Q_{left} \times BD \times Q_{right}$\\
+    \item Diagonalisation de la matrice $BD$ \textit{(décomposition en valeurs singulières de la matrice $BD$)}
+    \item[] $BD = U_{BD} \times \Sigma_{BD} \times V^{t}_{BD}$\\
+    \item Combinaison des résultats précédents
+    \item[] $M = Q_{left} \times U_{BD} \times \Sigma_{BD} \times V^{t}_{BD} \times Q_{right} = U \times \Sigma \times V^{t}$
+\end{itemize}
