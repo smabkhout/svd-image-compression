@@ -2,20 +2,17 @@ import numpy as np
 
 import householder
 
-# Qleft = Id; Qright = Id; BD = A;
-# For i from 0 to (n-1)
-#     # Let Q1 be a HH matrix mapping BD[i:n,i] on a vector with a single non-zero element
-#     Qleft = Qleft * Q1;
-#     BD    = Q1 * BD,
-#     If (not(i==(m-2)))
-#         # Let Q2 be a HH matrix mapping BD[i,(i+1):m] on a vector with a single non-zero element
-#         Qright = Q2 * Qright
-#         BD     = BD * Q2
-#     End if
-# End for
-# Return (Qleft, BD, Qright)
-
 def extraireColonne(M, i) :
+    """
+    Extrait la i-ème colonne d'une matrice à partir de la i-ème ligne dans un vecteur colonne.
+
+    Paramètres :
+    - M : matrice dont on veut extraire une colonne.
+    - i : l'indice de la colonne à extraire.
+
+    Retourne:
+    - Un nouveau vecteur colonne correspondant à la i-ème colonne de M à partir de la i-ème ligne.
+    """
     n, m = np.shape(M)
     H = np.zeros((n, 1))
     for j in range(i, n) :
@@ -24,6 +21,16 @@ def extraireColonne(M, i) :
 
 
 def genererVecteurColonne(M, i) :
+    """
+    Créé un vecteur colonne dont l'élément en ligne i est la norme du vecteur retourné par extraireColonne appliqué à la i-ème colonne de M.
+
+    Paramètres :
+    - M : matrice dont on veut la norme d'une colonne.
+    - i : l'indice de la colonne dont on veut la norme, aussi indice de la ligne du vecteur contenant la norme.    
+
+    Retourne:
+    - Un nouveau vecteur colonne dont l'élément en ligne i est la norme du vecteur retourné par extraireColonne appliqué à la i-ème colonne de M.
+    """
     n, m = np.shape(M)
     N = np.zeros((n, 1))
     H = extraireColonne(M, i)
@@ -32,6 +39,16 @@ def genererVecteurColonne(M, i) :
 
 
 def extraireLigne(M, i) :
+    """
+    Extrait la i-ème ligne d'une matrice à partir de la i+1-ème colonne dans un vecteur ligne.
+
+    Paramètres :
+    - M : matrice dont on veut extraire une ligne.
+    - i : l'indice de la ligne à extraire.
+
+    Retourne:
+    - Un nouveau vecteur ligne correspondant à la i-ème ligne de M à partir de la i+1-ème colonne.
+    """
     n, m = np.shape(M)
     H = np.zeros((1, m))
     for j in range(i+1, m) :
@@ -40,12 +57,21 @@ def extraireLigne(M, i) :
 
 
 def genererVecteurLigne(M, i) :
+    """
+    Créé un vecteur ligne dont l'élément en colonne i+1 est la norme du vecteur retourné par extraireLigne appliqué à la i-ème ligne de M.
+
+    Paramètres :
+    - M : matrice dont on veut la norme d'une ligne.
+    - i : l'indice de la ligne dont on veut la norme, aussi indice de la colonne du vecteur contenant la norme.    
+
+    Retourne:
+    - Un nouveau vecteur ligne dont l'élément en colonne i+1 est la norme du vecteur retourné par extraireLigne appliqué à la i-ème ligne de M.
+    """
     n, m = np.shape(M)
     N = np.zeros((1, m))
     if (i == m-1):
         return N
     H = extraireLigne(M, i)
-    #print(i, m)
     N[0, i+1] = np.linalg.norm(H)
     return N
 
@@ -70,6 +96,15 @@ def genererVecteurLigne(M, i) :
 #     return (Qleft, BD, Qright)
 
 def bidiagonale(A):
+    """
+    Applique l'algorithme de mise sous forme bidiagonale
+
+    Paramètres :
+    - M : la matrice à mettre sous forme bidiagonale   
+
+    Retourne:
+    - trois matrices, Qleft,BD, Qright, BD étant une matrice bidiagonale telle que A=Qleft*BD*Qright
+    """
     n, m = np.shape(A)
     Qleft = np.identity(n)
     Qright = np.identity(m)
@@ -87,15 +122,5 @@ def bidiagonale(A):
             
             Qright = householder.multiply_H_matrice_g(LigneI.T, VecLigne.T, Qright) #  HH * Qright
             BD = householder.multiply_H_matrice_d(LigneI.T, VecLigne.T, BD) # BD * HH
-    
+        assert(np.allclose(A,Qleft @ BD @ Qright,atol=1e-10))
     return Qleft, BD, Qright
-
-
-if __name__ == '__main__':
-    N = [0,548,88,32]
-    M = np.array([[11,21,5,12],[48,548,16,887],[47,88,91,45],[17,32,68,17]])
-
-    print(genererVecteurColonne(M, 1))
-    print(genererVecteurLigne(M, 1))
-
-    print(f"La matrice bidiagonale est :\n {bidiagonale(M)[1]}")
