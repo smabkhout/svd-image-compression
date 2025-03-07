@@ -1,7 +1,5 @@
 import numpy as np
 
-#H = U - 2*(np.dot(U.T, N))* N
-
 def normal_vector(U, V):
     """
     Calcule le vecteur normal de la symétrie de U par rapport à V
@@ -38,9 +36,6 @@ def  multiply_H_matrice_g(U, V, M) :
     K = np.zeros((np.shape(M)))
     for i in range(np.shape(M)[1]) :
         K[:, i] = multiply_H(N, M[:, i].reshape(np.shape(M)[0], 1)).reshape(-1)
-    # #    for j in range(np.shape(v)[0]):
-    # #         #if (v[j,0] > 10**(-10)) :
-    # #         K[j, i] = v[j]
     return K
 
 
@@ -56,10 +51,6 @@ def multiply_H_matrice_d(U, V, M):
     K = np.zeros((np.shape(M)))
     for i in range(np.shape(M)[0]):
         K[i, :] = multiply_H(N, M[i, :].reshape(1, np.shape(M)[1]).T).reshape(-1)
-        #v = multiply_H(N, M[i, :].reshape(1, np.shape(M)[1]).T).reshape(-1)
-        #for j in range(np.shape(v)[0]):
-        #    if (v[j,0] > 10**(-10)) :
-        #        K[i, j] = v[j, 0]
     return K
 
 
