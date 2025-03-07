@@ -14,6 +14,27 @@ def normal_vector(U, V):
     else :
         return (U - V) / norm_diff
 
+def matrice_householderColonne(U, V) : #Pour les vecteurs colonne de dimensions n*1
+    n = np.shape(U)[0]
+    N = U - V
+    Id = np.identity(n)
+    norm = np.dot(N.T, N)
+    if (norm[0][0] < 1e-10) :
+        return Id
+    N = np.dot(N, N.T)
+    N = N.reshape(n,n)
+    return Id - 2 * (N)/(norm)
+
+def matrice_householderLigne(U, V) : #Pour les vecteurs lignes de dimensions 1*n
+    n = np.shape(U)[1]
+    N = U - V
+    Id = np.identity(n)
+    norm = np.dot(N.T, N)
+    if (norm[0][0] < 1e-10) :
+        return Id
+    N = np.dot(N, N.T)
+    N = N.reshape(n,n)
+    return Id - 2 * (N)/(norm)
 
 def multiply_H(N, W) :
     """
@@ -62,6 +83,14 @@ def multiply_H_matrice_d(U, V, M):
         #        K[i, j] = v[j, 0]
     return K
 
+U = np.array([1, 2, 3])
+V = np.array([4, 5, 6])
+U = U.reshape(3,1)
+V = V.reshape(3,1)
+H = matrice_householderColonne(U, V)
+print("Le vecteur U est : ", U)
+print("Le vecteur V est : ", V)
+print("La matrice Householder de U et V est :", H)
 
 if __name__ == '__main__':
     pass

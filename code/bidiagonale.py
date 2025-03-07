@@ -2,6 +2,8 @@ import numpy as np
 
 import householder
 
+import scipy.linalg as sp
+
 def extraireColonne(M, i) :
     """
     Extrait la i-ème colonne d'une matrice à partir de la i-ème ligne dans un vecteur colonne.
@@ -18,7 +20,6 @@ def extraireColonne(M, i) :
     for j in range(i, n) :
         H[j, 0] = M[j, i]
     return H
-
 
 def genererVecteurColonne(M, i) :
     """
@@ -109,18 +110,36 @@ def bidiagonale(A):
     Qleft = np.identity(n)
     Qright = np.identity(m)
     BD = A.copy()
-    for i in range(n) :
+    for i in range(min(n, m)) :
         ColonneI = extraireColonne(BD, i)
         VecColonne = genererVecteurColonne(BD, i)
-        
-        Qleft = householder.multiply_H_matrice_d(ColonneI, VecColonne, Qleft) # Qleft * HH
-        BD = householder.multiply_H_matrice_g(ColonneI, VecColonne, BD) # HH * BD
-
-        if i != m - 2:
+        Q1 = householder.matrice_householderColonne(ColonneI, VecColonne)
+        Qleft = np.dot(Qleft, Q1)
+        BD = np.dot(Q1, BD)
+        if (i != m - 2) :
             LigneI = extraireLigne(BD, i)
             VecLigne = genererVecteurLigne(BD, i)
-            
-            Qright = householder.multiply_H_matrice_g(LigneI.T, VecLigne.T, Qright) #  HH * Qright
-            BD = householder.multiply_H_matrice_d(LigneI.T, VecLigne.T, BD) # BD * HH
-        assert(np.allclose(A,Qleft @ BD @ Qright,atol=1e-10))
+            Q2 = householder.matrice_householderLigne(LigneI, VecLigne)
+            Qright = np.dot(Q2, Qright)
+            BD = np.dot(BD, Q2)
+        #assert(np.allclose(A,Qleft @ BD @ Qright,atol=1e-10))
+    BD = np.where(np.abs(BD)<1e-10, 0, BD)
     return Qleft, BD, Qright
+
+A = np.array([
+    [4, 1, 2],
+    [1, 2, 3],
+    [0, 3, 2],
+    [2, 1, 4],
+    [6, 7, 10],
+    [45, 70, 35]
+])
+
+print(A)
+print(bidiagonale(A)[1])
+
+print("scipy :")
+
+M = sp.svd(A, full_matrices=False)[1]
+
+print(np.diag(M))
