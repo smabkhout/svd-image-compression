@@ -39,7 +39,7 @@ Le taux de réduction du nombre de valeurs stockées est donc de
 $\frac{(m \times n) - k \times (m + n + 1)}{m \times n} \times 100$ \%.\\
 
 Ainsi, la réalisation d'une compression d'image dans l'optique de réduire la quantité 
-de nécessaire à son stockage est uniquement pertinente pour des valeurs de $k$
+de mémoire nécessaire à son stockage est uniquement pertinente pour des valeurs de $k$
 selon lesquelles l'inégalité suivante est vérifiée :
 \begin{equation}
     k \times (m + n + 1) < m \times n \text{, soit }k < \frac{m \times n}{m + n + 1}\text{.}
@@ -62,8 +62,8 @@ Chaque composante est ainsi transformée conformément à l'équation \ref{eq:sv
 Une approximation de rang $k$ est ensuite appliquée aux décompositions en valeurs singulières des
 trois composantes de couleurs, selon l'équation \ref{eq:matrix_compression}.\\
 
-Les trois composantes ainsi compressées selon le rang $k$ souhaité peuvent ainsi être recombinées
-pour l'obtention de l'image compressée, correspondant à l'égalité suivante :
+Les trois composantes ainsi compressées selon le rang $k$ souhaité peuvent être recombinées
+pour l'obtention de l'image compressée, selon l'égalité suivante :
 \begin{equation}
     (A_{Rk},A_{Vk},A_{Bk}) = A_{k}
 \end{equation}
@@ -105,7 +105,7 @@ ci-dessous.
     \textit{NumPy correspond à \texttt{np.linalg.svd},
     Custom à l'implémentation de SVD interne utilisant une factorisation QR complète, 
     et Custom Optimized à l'implémentation de SVD interne utilisant une factorisation QR 
-    optimisée pour les matrices bidiagonales.}}
+    optimisée pour les matrices bidiagonales.}\\}
     \vspace{-5mm}
     \label{fig:gradient_cpx}
 \end{figure}

@@ -6,10 +6,10 @@
 La diagonalisation d'une matrice bidiagonale pour l'obtention de sa 
 décomposition en valeurs singulières repose sur l'exécution d'un algorithme
 itératif consistant à appliquer un certain nombre de fois la décomposition QR
-sur celle-ci.
+sur celle-ci.\\
 
-L'algorithme permettant décomposition QR classique est conçu pour être 
-appliqué à des matrices pleines, et associé à une complexité temporelle en 
+L'algorithme permettant la décomposition QR classique est conçu pour être 
+appliqué à des matrices pleines, de dimension quelconque $m \times n$ et associé à une complexité temporelle en 
 $O(\frac{4}{3}(n \times m \times min(n,m)))$, ce qui n'est pas optimisé pour
 la factorisation de matrices bidiagonales.\\
 
@@ -51,7 +51,7 @@ L'invariant est ainsi toujours vérifié.\\
 L'algorithme permettant la réalisation d'une décomposition QR optimisée repose sur
 l'application des rotations de Householder sur les $min(m-1,n)$ sous-matrices de dimension
 $2 \times 2$ correspondant aux éléments non nuls de la matrice bidiagonale. La complexité
-temporelle de cette méthode est ainsi en $O(min(m-1,n))$ puisque l'on n'effectue uniquement 
+temporelle de cette méthode est ainsi en $O(min(m-1,n))$ puisque l'on effectue uniquement 
 des produits vectoriels entre des vecteurs de dimension 2.
 La complexité temporelle de l'algorithme de diagonalisation d'une matrice bidiagonale
 est alors réduite en $O(Nmax \times min(m-1,n))$.
