@@ -6,13 +6,13 @@ Une matrice de Householder $H$ est construite comme suit :
 \begin{equation}
     H = Id - 2\times N.N^{t}
 \end{equation}
-avec Id la matrice identité en dimension n et N un vecteur de 
-taille n et de norme euclidienne égale à 1.
-De ce fait, la matrice de Householder n'est définie que par N.
+avec $Id$ la matrice identité en dimension $n$ et $N$ un vecteur de 
+taille $n$ et de norme euclidienne égale à 1.\\
+De ce fait, la matrice de Householder n'est définie que par $N$.
 
 Lorsque l'on veut construire la matrice de Householder $H_{U,V}$
-avec U et V de vecteurs de même norme, il nous suffit donc de trouver N
-le vecteur normal au plan tel que la symétrie de U par ce plan soit V.
+avec $U$ et $V$ deux vecteurs de même norme, il suffit de trouver $N$
+le vecteur normal au plan tel que la symétrie de $U$ par ce plan soit $V$.
 
 Nous avons donc
 \begin{equation}
@@ -20,15 +20,15 @@ Nous avons donc
 \end{equation}
 
 \subsection{Application d'une matrice de Householder}
-L'application d'une matrice de Householder $H$ à un vecteur $U$ correpond au
+L'application d'une matrice de Householder $H$ à un vecteur $U$ correspond au
 produit matriciel $HU$.
-Cependant le produit matriciel n'est pas le plus optimisé car il nous suffit
-d'un produit scalaire.
+Cependant le produit matriciel n'est pas le plus optimisé car la réalisation d'un
+d'un produit scalaire est ici suffisante.
 
 \begin{figure}[H] 
     \centering
     \includegraphics[width=0.5\textwidth]{schema_symetrie.png}
-    \caption{Schéma de la symétrie de U par rapport au plan avec pour vecteur normal N}
+    \caption{Schéma de la symétrie de $U$ par rapport au plan avec pour vecteur normal $N$}
     \label{fig:sch_sym}
 \end{figure}
 
