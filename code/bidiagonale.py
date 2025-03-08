@@ -75,26 +75,6 @@ def genererVecteurLigne(M, i) :
     N[0, i+1] = np.linalg.norm(H)
     return N
 
-# def bidiagonale(A) :
-#     n, m = np.shape(A)
-#     Qleft = np.identity(n)
-#     Qright = np.identity(m)
-#     BD = A
-#     for i in range(n) :
-#         ColonneI = extraireColonne(M, i)
-#         VecColonne = genererVecteurColonne(BD, i)
-#         print("colonne et veccolonne", i,":",ColonneI, VecColonne)
-#         Qleft = householder.multiply_H_matrice_d(ColonneI, VecColonne, Qleft) # Qleft * HH
-#         BD = householder.multiply_H_matrice_g(ColonneI, VecColonne, BD) # HH * BD
-#         print("La bidiag est :", BD)
-#         if (i != m-2) :
-#             LigneI = extraireLigne(M, i)
-#             VecLigne = genererVecteurLigne(BD, i)
-#             print("ligne et vecligne", i,":",LigneI, VecLigne)
-#             Qright = householder.multiply_H_matrice_g(LigneI.T, VecLigne.T, Qright) #  HH * Qright
-#             BD = householder.multiply_H_matrice_d(LigneI.T, VecLigne.T, BD) # BD * HH
-#     return (Qleft, BD, Qright)
-
 def bidiagonale(A):
     """
     Applique l'algorithme de mise sous forme bidiagonale
@@ -113,14 +93,15 @@ def bidiagonale(A):
         ColonneI = extraireColonne(BD, i)
         VecColonne = genererVecteurColonne(BD, i)
         
-        Qleft = householder.multiply_H_matrice_d(ColonneI, VecColonne, Qleft) # Qleft * HH
-        BD = householder.multiply_H_matrice_g(ColonneI, VecColonne, BD) # HH * BD
+        Qleft = householder.multiply_H_matrice_d(ColonneI, VecColonne, Qleft)
+        BD = householder.multiply_H_matrice_g(ColonneI, VecColonne, BD)
 
         if i != m - 2:
             LigneI = extraireLigne(BD, i)
             VecLigne = genererVecteurLigne(BD, i)
             
-            Qright = householder.multiply_H_matrice_g(LigneI.T, VecLigne.T, Qright) #  HH * Qright
-            BD = householder.multiply_H_matrice_d(LigneI.T, VecLigne.T, BD) # BD * HH
+            Qright = householder.multiply_H_matrice_g(LigneI.T, VecLigne.T, Qright)
+            BD = householder.multiply_H_matrice_d(LigneI.T, VecLigne.T, BD)
+        #vérification de l'invariant
         assert(np.allclose(A,Qleft @ BD @ Qright,atol=1e-10))
     return Qleft, BD, Qright

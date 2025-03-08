@@ -2,13 +2,13 @@
 \label{sec:householder}
 
 \subsection{Construction d'une matrice de Householder}
-Une matrice de Householder 'H' est construite comme suit :
+Une matrice de Householder $H$ est construite comme suit :
 \begin{equation}
     H = Id - 2\times N.N^{t}
 \end{equation}
 avec Id la matrice identité en dimension n et N un vecteur de 
 taille n et de norme euclidienne égale à 1.
-De ce fait, la matrice de Householder n'est défini que par N.
+De ce fait, la matrice de Householder n'est définie que par N.
 
 Lorsque l'on veut construire la matrice de Householder $H_{U,V}$
 avec U et V de vecteurs de même norme, il nous suffit donc de trouver N
@@ -20,8 +20,8 @@ Nous avons donc
 \end{equation}
 
 \subsection{Application d'une matrice de Householder}
-L'application d'une matrice de Householder H à un vecteur U correpond au
-produit matriciel HU.
+L'application d'une matrice de Householder $H$ à un vecteur $U$ correpond au
+produit matriciel $HU$.
 Cependant le produit matriciel n'est pas le plus optimisé car il nous suffit
 d'un produit scalaire.
 
@@ -36,12 +36,12 @@ Comme le montre le schéma \ref{fig:sch_sym}, nous avons la relation suivante :
 \begin{equation}
     HU = U - 2\times U.N\times N
 \end{equation}
-Ce calcul s'effectue en O(n) avec n la taille du vecteur N,
-contrairement au produit matriciel en O($n^{2}$).
+Ce calcul s'effectue en $O(n)$ avec n la taille du vecteur N,
+contrairement au produit matriciel en $O(n^{2})$.
 
 On peut ensuite étendre cette méthode pour le calcul matriciel de H
-par une matrice M de taille n$\times $m.
+par une matrice M de taille $n \times m$.
 
 Pour cela, on effectue le calcul précédent pour chaque vecteur colonne de M.
-On a donc un calcul en temps linéaire O($n^{2}$) au lieu de O($n^{3}$) pour 
+On a donc un calcul en temps linéaire $O(n^{2})$ au lieu de $O(n^{3})$ pour 
 un produit matriciel classique.
