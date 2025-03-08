@@ -1,2 +1,67 @@
 \section{Mise sous forme bidiagonale}
 \label{sec:bidiagonale}
+
+La mise sous forme bidiagonale d'une matrice est une transformation qui permet 
+de réduire une matrice rectangulaire $A$ de taille $n \times m$ en une matrice 
+bidiagonale $B$ à l'aide de transformations orthogonales. Cette forme est 
+particulièrement utile pour l'optimisation des calculs dans certains algorithmes 
+numériques, notamment dans le calcul des valeurs singulières.
+
+\subsection{Définition}
+Une matrice est dite bidiagonale si elle satisfait les conditions suivantes :
+\begin{itemize}
+    \item Tous les éléments en dehors de la diagonale principale et de la sur-diagonale sont nuls.
+    \item La diagonale principale contient des coefficients non nuls.
+    \item La sur-diagonale (les éléments situés juste au-dessus de la diagonale principale) peut également contenir des coefficients non nuls.
+    \item Tous les éléments sous la diagonale principale sont nuls.
+\end{itemize}
+
+Ainsi, une matrice bidiagonale $B$ de taille $n \times m$ prend la forme suivante :
+\[
+B = \begin{bmatrix} 
+    b_{11} & b_{12} & 0 & \cdots & 0 \\
+    0 & b_{22} & b_{23} & \cdots & 0 \\
+    0 & 0 & b_{33} & \cdots & 0 \\
+    \vdots & \vdots & \vdots & \ddots & \vdots \\
+    0 & 0 & 0 & \cdots & b_{n,m}
+\end{bmatrix}
+\]
+Où $b_{ij}$ représente les coefficients non nuls de la diagonale et de la 
+sur-diagonale.
+
+\subsection{Étapes de la mise sous forme bidiagonale}
+La mise sous forme bidiagonale se fait en appliquant successivement des 
+transformations de Householder pour annuler les éléments indésirables de la 
+matrice. Les étapes sont les suivantes :
+
+\begin{enumerate}
+    \item \textbf{Réduction colonne par colonne :} Pour chaque colonne $i$ de la matrice $A$, on applique une transformation de Householder de manière à annuler tous les éléments en dessous de l'élément diagonal $A_{ii}$.
+    \item \textbf{Réduction ligne par ligne :} Une fois la colonne réduite, on applique une transformation de Householder sur la ligne $i$ pour annuler tous les éléments en dehors de la diagonale principale et de la sur-diagonale.
+    \item \textbf{Répétition du processus :} On répète ces transformations pour toutes les colonnes et lignes jusqu'à obtenir une matrice bidiagonale.
+    \item \textbf{Obtention des matrices de transformation :} On obtient finalement deux matrices orthogonales $Q_\text{left}$ et $Q_\text{right}$ telles que :
+    \[
+    A = Q_\text{left} \cdot B \cdot Q_\text{right}.
+    \]
+\end{enumerate}
+
+\subsection{Exemple}
+Prenons une matrice $A$ de taille $3 \times 3$ :
+\[
+A = \begin{bmatrix}
+    4 & 3 & 2 \\
+    3 & 2 & 1 \\
+    2 & 1 & 0
+\end{bmatrix}
+\]
+
+Après application des transformations de Householder, on obtient une matrice 
+bidiagonale $B$ de la forme :
+\[
+B = \begin{bmatrix} 
+    b_{11} & b_{12} & 0 \\
+    0 & b_{22} & b_{23} \\
+    0 & 0 & b_{33}
+\end{bmatrix}
+\]
+Où $b_{11}$, $b_{12}$, $b_{22}$, $b_{23}$, et $b_{33}$ sont des coefficients 
+calculés lors de la réduction de la matrice.
